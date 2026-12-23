@@ -6,7 +6,16 @@ Math practice where code finds the exact line a student went wrong, Claude asks 
 
 A student solves an equation one line at a time. The checker compares the solution of each line with the solution of the problem, in exact fractions, and stops at the first line that differs. It also names the likely mistake by replaying common ones on the line above. Claude then writes one question about that step. Code rejects the question if it states the answer, or uses a number, sum or equation that isn't already in the student's work. The teacher sees every student's lines as they happen, who is stuck and on what, and can ask their own question, silence Claude for a student, or change the next problem.
 
-<!-- results -->
+## Results
+
+| Test | Result |
+|---|---|
+| Wrong lines planted by a script across the 26 problems with one solution | 817 of 817 found |
+| Questions that are clear and point at the mistake (27 wrong lines, 2 questions each, 3 runs) | 155 of 162 |
+| Questions that give the answer away | 0 of 162 |
+| Drafts the code check stopped before a student would see them | 12 |
+
+Claude wrote 161 of the 162 questions, and one was a prepared one. A second Claude call graded them, with its own instructions and no view of the first prompt. Five of the seven weak ones were confusing to read and two asked about the wrong part of the step. Every question and grade is in [evals/results.json](evals/results.json). No student has used the app.
 
 ## How it fits together
 
