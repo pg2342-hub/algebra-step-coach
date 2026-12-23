@@ -1,0 +1,22 @@
+# Runs Claude on the wrong-work cases and commits the results. Costs money, so it only runs when asked:
+# from the Actions tab, or by changing evals/request.json.
+name: Question eval
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [evals/request.json]
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsx evals/run.ts "$(jq -r .runs evals/request.json)" $(jq -r '.only // empty' evals/request.json)
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+      - run: |
+          git config user.name "Pranav Gudise" && git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add evals/results.json && git commit -m "Record question eval results" && git pull --rebase && git push

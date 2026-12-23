@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra step coach</title>
+<meta name="description" content="Math practice where code finds the exact line a student went wrong, Claude asks one question about it, and the teacher watches live.">
+<link rel="stylesheet" href="./page.css">
+</head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/algebra-step-coach">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+<div class="head page">
+<h1>Algebra step coach</h1>
+<p class="lead">A student solves an equation one line at a time. Code finds the first line that is wrong, Claude asks one question about it, and the teacher sees it as it happens.</p>
+</div>
+<div id="app"></div>
+<div class="layout page">
+<div class="content">
+<h2 id="check">How a line is checked</h2>
+<p>A line is right when it has the same solution as the problem. The checker works in exact fractions, so 7x = 3.25 and x = 13/28 agree with no rounding. The first line with a different solution is the one the student is sent back to. No AI model is involved in that decision.</p>
+<figure class="fig">
+<svg viewBox="0 0 720 236" role="img" aria-label="Number line showing the solution of each line in one student's work. The problem, line 1 and line 2 all sit at 1 less than zero; line 3 jumps to 1.">
+<g font-family="var(--serif)" font-size="19" fill="var(--ink)"><text x="0" y="34">-2(3x - 5) = 4(x + 3) + 8</text><text x="0" y="78">-6x + 10 = 4x + 20</text><text x="0" y="122">-10 = 10x</text><text x="0" y="166">x = 1</text></g>
+<g stroke="var(--rule)"><path d="M300 196H700"/><path d="M340 196v6M420 196v6M500 196v6M580 196v6M660 196v6"/></g>
+<g font-family="var(--mono)" font-size="13" fill="var(--ink-2)" text-anchor="middle"><text x="340" y="220">-2</text><text x="420" y="220">-1</text><text x="500" y="220">0</text><text x="580" y="220">1</text><text x="660" y="220">2</text></g>
+<path d="M420 28V116" stroke="var(--green)" stroke-width="2"/><path d="M420 116L580 160" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g fill="var(--green)"><circle cx="420" cy="28" r="7"/><circle cx="420" cy="72" r="7"/><circle cx="420" cy="116" r="7"/></g><circle cx="580" cy="160" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<text x="598" y="165" font-family="var(--sans)" font-size="14" fill="var(--ink)">first wrong line</text>
+</svg>
+<figcaption>Each dot is the value of x that makes that line true. The solution stays put until the student drops a negative.</figcaption>
+</figure>
+<p>To name the mistake, the app replays common ones on the line above: moving a term without changing its sign, multiplying only part of the parentheses, and seven more. When one of them gives exactly what the student wrote, the teacher sees that name. When none do, it says so.</p>
+
+<h2 id="question">What Claude may say</h2>
+<p>Claude gets the equation, the student's lines, which line is wrong and the likely mistake. It never gets the student's name. It writes one question, and code checks that question before the student sees it. The question is thrown out if it:</p>
+<ul><li>states the solution or a correct next line</li><li>uses a number that isn't already in the student's work</li><li>tells the student what to do instead of asking</li><li>runs past 45 words or asks more than one thing</li></ul>
+<p>Claude gets one retry. After that the student sees a question written ahead of time for that mistake, and the teacher screen labels it as prepared.</p>
+
+<h2 id="tests">What was tested</h2>
+<!-- tests -->
+
+<h2 id="limits">What it can't do yet</h2>
+<ul><li>It handles linear equations in one variable, with no exponents, inequalities or word problems.</li><li>A line can be true and still be a detour. The checker accepts it.</li><li>When an equation has no solution, every false line has the same empty solution set, so some slips on those problems can pass.</li><li>No student has used it. Whether these questions help anyone learn is still an open question.</li></ul>
+</div>
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#check">How a line is checked</a><a href="#question">What Claude may say</a><a href="#tests">What was tested</a><a href="#limits">What it can't do yet</a></nav>
+  <div><h3>Data</h3><p>The class is made up, and so is every student's work. 17 of the 28 practice equations are from <a href="https://access.openupresources.org/curricula/our6-8math-v1/8/students/4/practice_problems.html">Open Up Resources 6-8 Math</a>, Grade 8 Unit 4 (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The other 11 were written for this app. Open Up Resources has no part in it.</p></div>
+  <div><h3>Run it yourself</h3><p>Node 22 or later.</p><pre>npm ci
+npm test
+npm run dev</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/algebra-step-coach">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script type="module" src="./main.tsx"></script>
+<!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/algebra-step-coach">github.com/pg2342-hub/algebra-step-coach</a></footer><!-- /demo-chrome -->
+</body></html>
