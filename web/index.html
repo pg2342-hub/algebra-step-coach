@@ -36,14 +36,14 @@
 
 <h2 id="tests">What was tested</h2>
 <ul>
-<li><strong>The checker.</strong> A script planted 817 wrong lines across the 26 problems that have one solution, and the checker found every one. On 35 worked examples, 8 of them correct, it picked the right first wrong line each time.</li>
+<li><strong>The checker.</strong> A script changed 817 lines so they were wrong, across the 26 problems that have one solution, and the checker found every one. That tests the math, not how students really slip. On 35 worked examples, 8 of them correct, it picked the right first wrong line each time.</li>
 <li><strong>Claude's questions.</strong> The app asked 162 questions about 27 wrong lines, two per line, three times over. Claude wrote 161 of them, and one was a prepared question after the code check turned down both of Claude's tries. A second Claude call graded them, and 155 were clear and pointed at the actual mistake. None gave the answer away.</li>
 <li><strong>The seven weak ones.</strong> Five were confusing to read and two asked about the wrong part of the step. The grader is also a model, so a teacher should read a sample before a class uses this. All of them are in <a href="https://github.com/pg2342-hub/algebra-step-coach/blob/main/evals/results.json">the results file</a>.</li>
 <li><strong>The class server.</strong> A script joins a class, writes a wrong line and gets a question on the live server, and checks that students can't see or change each other's work.</li>
 </ul>
 
 <h2 id="limits">What it can't do yet</h2>
-<ul><li>It handles linear equations in one variable, with no exponents, inequalities or word problems.</li><li>A line can be true and still be a detour. The checker accepts it.</li><li>When an equation has no solution, every false line has the same empty solution set, so some slips on those problems pass.</li><li>No student has used it. Whether these questions help anyone learn is still an open question.</li></ul>
+<ul><li>It handles linear equations in one variable, with no exponents, inequalities or word problems.</li><li>A line can be true and still be a detour. The checker accepts it.</li><li>When an equation has no solution, every false line has the same empty solution set, so some slips on those problems pass.</li><li>The check on Claude's questions looks for patterns. An answer worded in a way it doesn't know could get through, so a teacher should still read a sample.</li><li>No student has used it. Whether these questions help anyone learn is still an open question.</li></ul>
 </div>
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#check">How a line is checked</a><a href="#question">What Claude may say</a><a href="#tests">What was tested</a><a href="#limits">What it can't do yet</a></nav>

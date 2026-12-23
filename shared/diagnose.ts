@@ -60,7 +60,11 @@ function candidates(prev: Equation): Candidate[] {
   const { L, R } = prev;
   const put = (kind: Kind, l: Lin, r: Lin) => out.push({ kind, L: l, R: r });
 
-  const signLost = (ps: Lin[], k: Q) => total(ps.map((p, i) => scale(p, i === 0 ? k : neg(k))));
+  // With a positive number outside, there is only a negative to lose if a later term inside has one.
+  const signLost = (ps: Lin[], k: Q) => {
+    const flip = k.n < 0n || ps.slice(1).some((p) => p.a.n < 0n || p.b.n < 0n);
+    return total(ps.map((p, i) => scale(p, i === 0 || !flip ? k : neg(k))));
+  };
   const firstOnly = (ps: Lin[], k: Q) => total(ps.map((p, i) => (i === 0 ? scale(p, k) : p)));
   const firstSign = (ps: Lin[], k: Q) => total(ps.map((p, i) => scale(p, i === 0 && k.n < 0n ? neg(k) : k)));
   const noSign = (ps: Lin[], k: Q) => total(ps.map((p) => scale(p, k.n < 0n ? neg(k) : k)));

@@ -38,15 +38,17 @@ function oneSideChanged(prev: Line, line: Line): boolean {
 
 /** x = 0.46 for 13/28 is right to two places, but not exact. Ask for the fraction instead of marking it wrong. */
 function rounded(problem: string, raw: string): string | null {
-  const places = /=\s*-?\d*\.(\d{2,})\s*$/.exec(raw)?.[1].length;
+  const places = /(?:^|=)\s*-?\d*\.(\d+)\s*(?:=|$)/.exec(raw)?.[1].length;
   const line = parseLine(raw);
   const got = solve(line);
   const want = solve(parseLine(problem));
   if (!places || !isAnswer(line) || got.kind !== "one" || want.kind !== "one") return null;
   const off = sub(got.value, want.value);
-  const half = q(1, 2n * 10n ** BigInt(places));
+  const unit = 10n ** BigInt(places);
   const size = off.n < 0n ? -off.n : off.n;
-  return size > 0n && size * half.d <= half.n * off.d ? "That looks rounded. Write the exact value as a fraction." : null;
+  const roundedOff = size * unit * 2n <= off.d;
+  const cutOff = size * unit < off.d && off.n < 0n === want.value.n > 0n;
+  return size > 0n && (roundedOff || cutOff) ? "That looks rounded. Write the exact value as a fraction." : null;
 }
 
 const squash = (s: string) => s.replace(/\s+/g, "").toLowerCase();

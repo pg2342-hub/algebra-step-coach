@@ -38,7 +38,7 @@ export function workMessage(w: Work): string {
     "",
     `The step to ask about: ${above}   to   ${w.lines[w.wrong]}`,
     known ? `What it looks like: ${KINDS[d.kind].label.toLowerCase()}${d.sure === "exact" ? "" : " (a guess, so check it against the lines)"}` : "The app could not name this mistake. Work it out from the lines.",
-    ...(w.asked.length ? ["", "Already asked about this step:", ...w.asked.map((a) => `- ${a}`)] : []),
+    ...(w.asked.length ? ["", "Already asked about this step:", ...w.asked.slice(-2).map((a) => `- ${a}`)] : []),
   ].join("\n");
 }
 

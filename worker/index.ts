@@ -16,7 +16,7 @@ const DAY = 86_400_000;
 const LIMITS = { classes: 30, joins: 120, questions: 400 }; // per address per day
 const MAX_STUDENTS = 40;
 const MAX_EVENTS = 250; // per student, so one student can never use up the class
-const RESERVE_USD = 0.1; // more than two full replies cost; held back first, then replaced by the real cost
+const RESERVE_USD = 0.15; // more than two full replies cost; held back first, then replaced by the real cost
 
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS } });
@@ -177,14 +177,16 @@ async function question(req: Request, env: Env, code: string, room: Room, who: W
   const s = fold(await load(env, code, room)).get(who.id);
   if (!s || !questionDue(s)) throw new Refused(409, "No question is due.");
   const wrong = s.firstWrong!;
-  const work = { problem: problem(s.problem).eq, lines: s.lines, wrong, diagnosis: s.diagnosis, asked: s.questions.filter((x) => x.index === wrong).map((x) => x.text) };
+  const work = { problem: problem(s.problem).eq, lines: s.lines, wrong, diagnosis: s.diagnosis, // The teacher's own questions stay out, since they may use a student's name.
+    asked: s.questions.filter((x) => x.index === wrong && x.source !== "teacher").map((x) => x.text) };
 
   let r: Asked = { text: written(work), source: "written", usd: 0, rejected: [] };
-  if (env.ANTHROPIC_API_KEY && (await under(req, env, "questions")) && (await reserve(env))) {
+  let day: string | null = null;
+  if (env.ANTHROPIC_API_KEY && (await under(req, env, "questions")) && (day = await reserve(env))) {
     try {
       r = await askQuestion(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 20_000 }), work);
     } finally {
-      await env.DB.prepare("UPDATE spend SET usd = usd + ? WHERE day = ?").bind(r.usd - RESERVE_USD, today()).run();
+      await env.DB.prepare("UPDATE spend SET usd = usd + ? WHERE day = ?").bind(r.usd - RESERVE_USD, day).run();
     }
   }
 
@@ -202,7 +204,7 @@ async function reserve(env: Env) {
   const day = today();
   await env.DB.prepare("INSERT OR IGNORE INTO spend (day, usd) VALUES (?, 0)").bind(day).run();
   const r = await env.DB.prepare("UPDATE spend SET usd = usd + ? WHERE day = ? AND usd + ? <= ?").bind(RESERVE_USD, day, RESERVE_USD, Number(env.DAILY_BUDGET_USD) || 0).run();
-  return r.meta.changes === 1;
+  return r.meta.changes === 1 ? day : null;
 }
 
 async function limit(req: Request, env: Env, what: keyof typeof LIMITS) {

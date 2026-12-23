@@ -13,14 +13,14 @@ function useRoom(room: Room) {
   const [waiting, setWaiting] = useState(false);
   const [error, setError] = useState<{ by: "student" | "teacher"; text: string } | null>(null);
   const [offline, setOffline] = useState<string | null>(null);
-  const turn = useRef(0);
+  const turn = useRef({ started: 0, shown: 0 });
 
   // A slow poll must not overwrite the result of a move made after it started.
   const refresh = useCallback(async () => {
-    const mine = ++turn.current;
+    const mine = ++turn.current.started;
     try {
       const next = await room.load();
-      if (mine === turn.current) setEvents(next);
+      if (mine > turn.current.shown) { turn.current.shown = mine; setEvents(next); }
       setOffline(null);
     } catch (e) { setOffline((e as Error).message); }
   }, [room]);
@@ -34,10 +34,9 @@ function useRoom(room: Room) {
   const send = useCallback(async (m: Move) => {
     setBusy(true);
     setError(null);
-    turn.current++;
     try {
       const next = await room.send(m);
-      turn.current++;
+      turn.current.shown = ++turn.current.started;
       setEvents(next);
       return true;
     } catch (e) {
@@ -58,7 +57,7 @@ function useRoom(room: Room) {
     requested.current = due;
     setWaiting(true);
     room.question()
-      .then((next) => { turn.current++; setEvents(next); })
+      .then((next) => { turn.current.shown = ++turn.current.started; setEvents(next); })
       .catch((e) => {
         if (!(e instanceof RoomError)) throw e;
         // Try once more in a moment, so a dropped connection doesn't leave the student with nothing.
