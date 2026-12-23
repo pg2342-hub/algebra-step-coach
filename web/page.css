@@ -85,3 +85,4 @@ body.alone .page,body.alone .demo-foot{display:none}
 
 @media (max-width:1000px){.desk{grid-template-columns:minmax(0,1fr)}.desk .pane+.pane{border-left:0;border-top:1px solid var(--rule)}.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;margin-top:48px}}
 @media (max-width:560px){.pane{padding:16px}.student>.eq{font-size:28px}.roster button{grid-template-columns:minmax(0,1fr) auto;padding:8px}.roster .what{grid-column:1/-1}.split{grid-template-columns:minmax(0,1fr);gap:4px}.controls select{margin:6px 0 0;display:block;max-width:100%}.content td .eq{white-space:normal}}
+.hear{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}

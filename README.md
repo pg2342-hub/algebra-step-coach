@@ -4,7 +4,7 @@ Math practice where code finds the exact line a student went wrong, Claude asks 
 
 **Try it:** https://pranavgudise.dev/algebra-step-coach/
 
-A student solves an equation one line at a time. The checker compares the solution of each line with the solution of the problem, in exact fractions, and stops at the first line that differs. It also names the likely mistake by replaying common ones on the line above. Claude then writes one question about that step. Code rejects the question if it gives away the answer, a correct line, or any number the student hasn't written. The teacher sees every student's lines as they happen, who is stuck and on what, and can ask their own question, silence Claude for a student, or change the next problem.
+A student solves an equation one line at a time. The checker compares the solution of each line with the solution of the problem, in exact fractions, and stops at the first line that differs. It also names the likely mistake by replaying common ones on the line above. Claude then writes one question about that step. Code rejects the question if it states the answer, or uses a number, sum or equation that isn't already in the student's work. The teacher sees every student's lines as they happen, who is stuck and on what, and can ask their own question, silence Claude for a student, or change the next problem.
 
 <!-- results -->
 

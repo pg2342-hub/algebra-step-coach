@@ -62,10 +62,9 @@ function candidates(prev: Equation): Candidate[] {
 
   const signLost = (ps: Lin[], k: Q) => total(ps.map((p, i) => scale(p, i === 0 ? k : neg(k))));
   const firstOnly = (ps: Lin[], k: Q) => total(ps.map((p, i) => (i === 0 ? scale(p, k) : p)));
-  const onNegative = (ps: Lin[], k: Q) => (k.n < 0n ? signLost(ps, k) : total(ps.map((p) => scale(p, k))));
   const firstSign = (ps: Lin[], k: Q) => total(ps.map((p, i) => scale(p, i === 0 && k.n < 0n ? neg(k) : k)));
   const noSign = (ps: Lin[], k: Q) => total(ps.map((p) => scale(p, k.n < 0n ? neg(k) : k)));
-  for (const [kind, f] of [["distribute-sign", onNegative], ["distribute-sign", firstSign], ["distribute-sign", noSign], ["distribute-part", firstOnly]] as const) {
+  for (const [kind, f] of [["distribute-sign", signLost], ["distribute-sign", firstSign], ["distribute-sign", noSign], ["distribute-part", firstOnly]] as const) {
     const ls = distributing(prev.left, f);
     const rs = distributing(prev.right, f);
     for (const l of ls) put(kind, l, R);
@@ -112,12 +111,16 @@ function candidates(prev: Equation): Candidate[] {
     answer("wrong-inverse", sub(d, a));
     answer("wrong-inverse", add(d, a));
     if (!isZero(d)) answer("wrong-inverse", div(a, d));
+    if (a.d !== 1n) for (const v of [sub(d, q(a.d)), add(d, q(a.d)), div(d, q(a.d))]) answer("wrong-inverse", v);
   }
 
   // Collecting terms correctly but dropping the minus sign on the variable: 14 - 3x = 29 to 3x = 15.
   const a = sub(L.a, R.a);
   const b = sub(R.b, L.b);
   if (!isZero(a) && !isZero(b)) put("divide-sign", lin(neg(a), ZERO), lin(ZERO, b));
+  // Collecting everything in one line, with one term keeping its old sign.
+  if (!isZero(L.b) && !isZero(R.b)) put("move-sign", lin(a, ZERO), lin(ZERO, add(R.b, L.b)));
+  if (!isZero(L.a) && !isZero(R.a)) put("move-sign", lin(add(L.a, R.a), ZERO), lin(ZERO, b));
 
   // Multiplying or dividing through by a number but missing some terms.
   const nums = [L.a, L.b, R.a, R.b];

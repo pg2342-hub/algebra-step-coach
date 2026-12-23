@@ -58,7 +58,7 @@ export async function askQuestion(client: Anthropic, w: Work): Promise<Asked> {
     try {
       r = await client.beta.messages.create({
         model: MODEL,
-        max_tokens: 3000,
+        max_tokens: 2000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
         output_config: { effort: "low" },
@@ -68,6 +68,7 @@ export async function askQuestion(client: Anthropic, w: Work): Promise<Asked> {
     } catch (e) {
       if (!(e instanceof Anthropic.APIError)) throw e;
       console.error("claude call failed", e.status, e.message);
+      if (e instanceof Anthropic.APIConnectionError) usd += 0.04; // it may still be billed, so count a full reply
       break;
     }
     usd += costUsd(r.usage);

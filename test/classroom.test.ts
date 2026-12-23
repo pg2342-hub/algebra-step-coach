@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { classMistakes, fold, nextFor, questionDue, status, type Event } from "../shared/classroom";
+import { lineProblem } from "../shared/check";
 import { questionProblems } from "../shared/guard";
 import { PROBLEMS } from "../shared/problems";
 import { parseLine, solve } from "../shared/algebra";
@@ -46,17 +47,35 @@ test("a question is due once per wrong try, and never while the teacher has take
   assert.ok(!questionDue(fold([ev({ type: "join", name: "Ana" }), ev({ type: "takeover", on: true }), line(0, "2x = 22")]).get("a")!));
 });
 
-test("the guard blocks answers, new numbers and instructions", () => {
-  const p = "2x + 7 = 15";
-  const l = ["2x = 22"];
-  for (const bad of [
-    "Is x = 4?", "What if 2x = 8?", "Did you mean 15 - 7?  Is that 8?", "You should subtract 7, right?", "Should the right side be 8?", "Look at the 7.",
-    "Do you see that the answer is 4?", "What is 15 minus 7, which equals 8?", "What is 2x = 15 - 7?",
-  ]) assert.notDeepEqual(questionProblems(bad, p, l), [], bad);
-  for (const good of [
-    "What did you do to the 7 on the left, and what happened to the 15 on the right?", "How did 2x + 7 = 15 turn into 2x = 22?", "In 2x + 7 = 15, which operation undoes the + 7?",
-  ]) assert.deepEqual(questionProblems(good, p, l), [], good);
-  assert.notDeepEqual(questionProblems("Is it always true?", "2(x + 3) = 2x + 6", ["no solution"]), []);
+const LEAKS: [problem: string, lines: string[], questions: string[]][] = [
+  ["2x + 7 = 15", ["2x = 22"], ["Is x = 4?", "Is x four?", "What if 2x = 8?", "2x = 15 - 7. Do you see why?", "Is it 2x equals 15 minus 7?", "Isn't 2x equal to 15 - 7?", "You should subtract 7, right?", "Should the right side be 8?", "Look at the 7.", "What is 15 minus 7, which equals 8?", "Subtract 7 from both sides, so what is on the right?", "What is 7? And 15?"]],
+  ["3y - 4 = 6 - 2y", ["5y - 4 = 6", "5y = 2"], ["The answer is 2. Can you see why?", "y = 2. Can you see why?", "Could y be 2?", "Is y two?", "Add 4 to both sides, so what is on the right?"]],
+  ["-2(3x - 5) = 4(x + 3) + 8", ["-6x - 10 = 4x + 12 + 8"], ["-6x + 10 = 4x + 12 + 8. Do you see why?", "Should it say -6x + 10 on the left?", "Would + 10 make more sense?"]],
+  ["3x + 4 = 3(x + 2)", ["3x + 4 = 3x + 2"], ["Is there really no answer?", "Can the two sides never be equal?"]],
+];
+const FINE: typeof LEAKS = [
+  ["2x + 7 = 15", ["2x = 22"], ["What did you do to the 7 on the left, and what happened to the 15 on the right?", "How did 2x + 7 = 15 turn into 2x = 22?", "In 2x + 7 = 15, which operation undoes the + 7?", "Look at line 1 again. Where did the 22 come from?", "Why did you add 7 instead of taking it away?"]],
+  ["3y - 4 = 6 - 2y", ["5y - 4 = 6", "5y = 2"], ["How did 6 become 2?", "Where did the - 4 go between 5y - 4 = 6 and 5y = 2?"]],
+  ["3y - 4 = 6 - 2y", ["y - 4 = 6"], ["How did the 2y on the right change the 3y on the left?"]],
+  ["-2(3x - 5) = 4(x + 3) + 8", ["-6x - 10 = 4x + 12 + 8"], ["In line 1, what is -2 times -5?", "What happens to the sign when -2 multiplies - 5?", "What does a negative times a negative give you?"]],
+];
+test("the guard blocks answers, corrected lines, new numbers and instructions", () => {
+  for (const [p, l, qs] of LEAKS) for (const x of qs) assert.notDeepEqual(questionProblems(x, p, l), [], x);
+});
+test("the guard lets ordinary questions through", () => {
+  for (const [p, l, qs] of FINE) for (const x of qs) assert.deepEqual(questionProblems(x, p, l), [], x);
+});
+
+test("asking the teacher doesn't earn another question, and a stray line can't break the class", () => {
+  const asked = [join, line(0, "2x = 22"), ev({ type: "question", index: 0, text: "?", source: "claude" }), ev({ type: "ask" })];
+  assert.ok(!questionDue(fold(asked).get("a")!));
+  assert.deepEqual(fold([join, line(0, "9y = 3")]).get("a")!.lines, []);
+});
+
+test("a rounded answer is sent back for a fraction, not marked wrong", () => {
+  assert.match(lineProblem("7x = 3.25", [], "x = 0.4643")!, /rounded/);
+  assert.equal(lineProblem("7x = 3.25", [], "x = 0.47"), null);
+  assert.equal(lineProblem("2x = 9", [], "x = 4.50"), null);
 });
 
 test("every written question passes the guard", () => {

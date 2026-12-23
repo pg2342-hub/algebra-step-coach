@@ -13,10 +13,10 @@ export interface Env {
 }
 
 const DAY = 86_400_000;
-const LIMITS = { classes: 30, joins: 60, questions: 80 }; // per address per day
+const LIMITS = { classes: 30, joins: 120, questions: 400 }; // per address per day
 const MAX_STUDENTS = 40;
-const MAX_EVENTS = 1500;
-const RESERVE_USD = 0.03; // held back before each Claude call, then replaced by the real cost
+const MAX_EVENTS = 250; // per student, so one student can never use up the class
+const RESERVE_USD = 0.1; // more than two full replies cost; held back first, then replaced by the real cost
 
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization, content-type", "access-control-allow-methods": "GET, POST" };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS } });
@@ -131,10 +131,10 @@ async function save(env: Env, code: string, e: Event) {
 async function post(req: Request, env: Env, code: string, room: Room, who: Who) {
   const raw = await body<Record<string, unknown>>(req);
   const events = await load(env, code, room);
-  if (events.length > MAX_EVENTS) throw new Refused(409, "This class has reached its limit for the day.");
   const id = who.role === "student" ? who.id : String(raw.student ?? "");
   const s = fold(events).get(id);
   if (!s) throw new Refused(404, "No such student.");
+  if (events.filter((x) => x.student === id).length > MAX_EVENTS) throw new Refused(409, "This student has reached the demo's limit for the day.");
   const e = { at: Date.now(), student: id, ...(who.role === "student" ? studentMove(raw, s) : teacherMove(raw)) } as Event;
   await save(env, code, e);
   return json({ events: visible([...events, e], who) });
@@ -150,7 +150,10 @@ function studentMove(raw: Record<string, unknown>, s: Student) {
     if (why) throw new Refused(400, why);
     return { type: "line", index, text };
   }
-  if (raw.type === "ask") return { type: "ask" };
+  if (raw.type === "ask") {
+    if (s.asked) throw new Refused(409, "Your teacher already knows.");
+    return { type: "ask" };
+  }
   if (raw.type === "next") {
     if (!s.solved || !nextFor(s)) throw new Refused(409, "Finish this problem first.");
     return { type: "next" };
@@ -173,14 +176,13 @@ async function question(req: Request, env: Env, code: string, room: Room, who: W
   if (who.role !== "student") throw new Refused(403, "Only a student's own screen asks for a question.");
   const s = fold(await load(env, code, room)).get(who.id);
   if (!s || !questionDue(s)) throw new Refused(409, "No question is due.");
-  await limit(req, env, "questions");
   const wrong = s.firstWrong!;
   const work = { problem: problem(s.problem).eq, lines: s.lines, wrong, diagnosis: s.diagnosis, asked: s.questions.filter((x) => x.index === wrong).map((x) => x.text) };
 
   let r: Asked = { text: written(work), source: "written", usd: 0, rejected: [] };
-  if (env.ANTHROPIC_API_KEY && (await reserve(env))) {
+  if (env.ANTHROPIC_API_KEY && (await under(req, env, "questions")) && (await reserve(env))) {
     try {
-      r = await askQuestion(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 20_000 }), work);
+      r = await askQuestion(new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 20_000 }), work);
     } finally {
       await env.DB.prepare("UPDATE spend SET usd = usd + ? WHERE day = ?").bind(r.usd - RESERVE_USD, today()).run();
     }
@@ -204,10 +206,15 @@ async function reserve(env: Env) {
 }
 
 async function limit(req: Request, env: Env, what: keyof typeof LIMITS) {
+  if (!(await under(req, env, what))) throw new Refused(429, "You have reached today's limit for this demo. Please try again tomorrow.");
+}
+
+/** Counts one use for this address today and says whether it is within the limit. A whole school can share one address. */
+async function under(req: Request, env: Env, what: keyof typeof LIMITS) {
   // Addresses are stored hashed and cleared the next day.
   const key = `${what}:${(await sha(req.headers.get("cf-connecting-ip") ?? "local")).slice(0, 16)}`;
   const row = await env.DB.prepare("INSERT INTO hits (key, day, n) VALUES (?, ?, 1) ON CONFLICT(key, day) DO UPDATE SET n = n + 1 RETURNING n").bind(key, today()).first<{ n: number }>();
-  if ((row?.n ?? 1) > LIMITS[what]) throw new Refused(429, "You have reached today's limit for this demo. Please try again tomorrow.");
+  return (row?.n ?? 1) <= LIMITS[what];
 }
 
 async function body<T>(req: Request): Promise<T> {

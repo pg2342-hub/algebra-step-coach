@@ -1,5 +1,5 @@
 // Finds the first wrong line in a student's work. A line is right when it has the same solution as the problem.
-import { MathError, eqL, isAnswer, parseLine, sameSolution, solve, type Line } from "./algebra";
+import { MathError, eqL, isZero, q, sub, isAnswer, parseLine, sameSolution, solve, type Line } from "./algebra";
 import { diagnose, type Diagnosis } from "./diagnose";
 
 export type Checked = {
@@ -31,7 +31,22 @@ export function checkWork(problem: string, lines: string[]): Checked {
  */
 function oneSideChanged(prev: Line, line: Line): boolean {
   if (prev.kind !== "equation" || line.kind !== "equation") return false;
+  // Once only numbers are left, 0 = 2 to 0 = 1 is fair: dividing by 2 leaves the 0 alone.
+  if (isZero(prev.L.a) && isZero(prev.R.a)) return false;
   return eqL(prev.L, line.L) !== eqL(prev.R, line.R);
+}
+
+/** x = 0.46 for 13/28 is right to two places, but not exact. Ask for the fraction instead of marking it wrong. */
+function rounded(problem: string, raw: string): string | null {
+  const places = /=\s*-?\d*\.(\d{2,})\s*$/.exec(raw)?.[1].length;
+  const line = parseLine(raw);
+  const got = solve(line);
+  const want = solve(parseLine(problem));
+  if (!places || !isAnswer(line) || got.kind !== "one" || want.kind !== "one") return null;
+  const off = sub(got.value, want.value);
+  const half = q(1, 2n * 10n ** BigInt(places));
+  const size = off.n < 0n ? -off.n : off.n;
+  return size > 0n && size * half.d <= half.n * off.d ? "That looks rounded. Write the exact value as a fraction." : null;
 }
 
 const squash = (s: string) => s.replace(/\s+/g, "").toLowerCase();
@@ -45,5 +60,7 @@ export function lineProblem(problem: string, before: string[], raw: string): str
     if (e instanceof MathError) return e.message;
     throw e;
   }
+  const near = rounded(problem, raw);
+  if (near) return near;
   return squash(raw) === squash(before.at(-1) ?? problem) ? "That is the same as the line above. Write what comes next." : null;
 }

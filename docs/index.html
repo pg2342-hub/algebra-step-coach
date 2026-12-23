@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Algebra step coach</title>
 <meta name="description" content="Math practice where code finds the exact line a student went wrong, Claude asks one question about it, and the teacher watches live.">
-  <script type="module" crossorigin src="./assets/index-DwrsAbR4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-WIimgrDr.css">
+  <script type="module" crossorigin src="./assets/index-pq16i7Wh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJ0U0wCy.css">
 </head><body>
 <!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/algebra-step-coach">Code on GitHub</a></header><!-- /demo-chrome -->
 <main>
@@ -28,18 +28,18 @@
 </svg>
 <figcaption>Each dot is the value of x that makes that line true. The solution stays put until the student drops a negative.</figcaption>
 </figure>
-<p>To name the mistake, the app replays common ones on the line above: moving a term without changing its sign, multiplying only part of the parentheses, and seven more. When one of them gives exactly what the student wrote, the teacher sees that name. When none do, it says so.</p>
+<p>To name the mistake, the app replays common ones on the line above: moving a term without changing its sign, multiplying only part of the parentheses, and seven more. When one of them gives exactly what the student wrote, the teacher sees that name. A looser match shows as "possibly", and when nothing fits, the app says so.</p>
 
 <h2 id="question">What Claude may say</h2>
-<p>Claude gets the equation, the student's lines, which line is wrong and the likely mistake. It never gets the student's name. It writes one question, and code checks that question before the student sees it. The question is thrown out if it:</p>
-<ul><li>states the solution or a correct next line</li><li>uses a number that isn't already in the student's work</li><li>tells the student what to do instead of asking</li><li>runs past 45 words or asks more than one thing</li></ul>
+<p>Claude gets the equation, the student's lines, which line is wrong and the likely mistake. It never gets the student's name. It writes one question, and code checks that question before the student sees it. The question is thrown out if it does any of these:</p>
+<ul><li>states the solution</li><li>writes an equation or sum that isn't copied from the student's work</li><li>uses a number that isn't already in the student's work</li><li>tells the student what to do instead of asking</li><li>runs past 45 words or asks more than one thing</li></ul>
 <p>Claude gets one retry. After that the student sees a question written ahead of time for that mistake, and the teacher screen labels it as prepared.</p>
 
 <h2 id="tests">What was tested</h2>
 <!-- tests -->
 
 <h2 id="limits">What it can't do yet</h2>
-<ul><li>It handles linear equations in one variable, with no exponents, inequalities or word problems.</li><li>A line can be true and still be a detour. The checker accepts it.</li><li>When an equation has no solution, every false line has the same empty solution set, so some slips on those problems can pass.</li><li>No student has used it. Whether these questions help anyone learn is still an open question.</li></ul>
+<ul><li>It handles linear equations in one variable, with no exponents, inequalities or word problems.</li><li>A line can be true and still be a detour. The checker accepts it.</li><li>When an equation has no solution, every false line has the same empty solution set, so some slips on those problems pass.</li><li>No student has used it. Whether these questions help anyone learn is still an open question.</li></ul>
 </div>
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#check">How a line is checked</a><a href="#question">What Claude may say</a><a href="#tests">What was tested</a><a href="#limits">What it can't do yet</a></nav>

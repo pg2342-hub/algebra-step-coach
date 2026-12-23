@@ -29,5 +29,9 @@
 {"id": "w28", "problem": "3x + 4 = 3(x + 2)", "lines": ["3x + 4 = 3x + 2"], "wrong": 1, "kind": "distribute-part"},
 {"id": "w29", "problem": "2k - 3(4 - k) = 3k + 4", "lines": ["2k - 12 - 3k = 3k + 4"], "wrong": 1, "kind": "distribute-sign"},
 {"id": "w30", "problem": "(1/2)z + 6 = (3/2)(z + 6)", "lines": ["z + 12 = 3(z + 6)", "z + 12 = 3z + 18", "-6 = 2z", "z = -3"], "wrong": null},
-{"id": "w31", "problem": "3d + 16 = -2(5 - 3d)", "lines": ["3d + 16 = 10 + 6d"], "wrong": 1, "kind": "distribute-sign"}
+{"id": "w31", "problem": "3d + 16 = -2(5 - 3d)", "lines": ["3d + 16 = 10 + 6d"], "wrong": 1, "kind": "distribute-sign"},
+{"id": "w32", "problem": "x/3 = 5", "lines": ["x = 2"], "wrong": 1, "kind": "wrong-inverse"},
+{"id": "w33", "problem": "4x - 5 = 2 - x", "lines": ["5x = -3"], "wrong": 1, "kind": "move-sign"},
+{"id": "w34", "problem": "3(x - 5) = 6", "lines": ["3x + 15 = 6"], "wrong": 1, "kind": "distribute-sign"},
+{"id": "w35", "problem": "3x + 4 = 3(x + 2)", "lines": ["3x + 4 = 3x + 6", "4 = 6", "0 = 2", "0 = 1", "no solution"], "wrong": null}
 ]

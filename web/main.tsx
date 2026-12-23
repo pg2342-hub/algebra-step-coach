@@ -11,13 +11,13 @@ function useRoom(room: Room) {
   const [events, setEvents] = useState<Event[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [waiting, setWaiting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ by: "student" | "teacher"; text: string } | null>(null);
   const [offline, setOffline] = useState<string | null>(null);
   const turn = useRef(0);
 
   // A slow poll must not overwrite the result of a move made after it started.
   const refresh = useCallback(async () => {
-    const mine = turn.current;
+    const mine = ++turn.current;
     try {
       const next = await room.load();
       if (mine === turn.current) setEvents(next);
@@ -42,7 +42,7 @@ function useRoom(room: Room) {
       return true;
     } catch (e) {
       if (!(e instanceof RoomError)) throw e;
-      setError(e.message);
+      setError({ by: "student" in m ? "teacher" : "student", text: e.message });
       return false;
     } finally { setBusy(false); }
   }, [room]);
@@ -59,11 +59,15 @@ function useRoom(room: Room) {
     setWaiting(true);
     room.question()
       .then((next) => { turn.current++; setEvents(next); })
-      .catch((e) => { if (!(e instanceof RoomError)) throw e; })
+      .catch((e) => {
+        if (!(e instanceof RoomError)) throw e;
+        // Try once more in a moment, so a dropped connection doesn't leave the student with nothing.
+        setTimeout(() => { if (requested.current === due) requested.current = null; }, 4000);
+      })
       .finally(() => setWaiting(false));
   }, [due, room]);
 
-  return { students, mine, send, busy, waiting: waiting && !!due, error, offline, ready: events !== null };
+  return { students, mine, send, busy, waiting: waiting && !!due, studentError: error?.by === "student" ? error.text : null, teacherError: error?.by === "teacher" ? error.text : null, offline, ready: events !== null };
 }
 
 function Demo({ room }: { room: Room }) {
@@ -73,14 +77,14 @@ function Demo({ room }: { room: Room }) {
   return (
     <>
       <div className="desk">
-        <section className="pane" aria-labelledby="ps"><h2 id="ps">Student</h2>{r.mine && <StudentPane s={r.mine} send={r.send} waiting={r.waiting} busy={r.busy} error={r.error} />}</section>
-        <section className="pane" aria-labelledby="pt"><h2 id="pt">Teacher</h2><TeacherPane students={[...r.students.values()]} me={room.me} send={r.send} busy={r.busy} /></section>
+        <section className="pane" aria-labelledby="ps"><h2 id="ps">Student</h2>{r.mine && <StudentPane s={r.mine} send={r.send} waiting={r.waiting} busy={r.busy} error={r.studentError} />}</section>
+        <section className="pane" aria-labelledby="pt"><h2 id="pt">Teacher</h2><TeacherPane students={[...r.students.values()]} me={room.me} send={r.send} busy={r.busy} error={r.teacherError} /></section>
       </div>
       {r.offline && <p className="note error" role="alert">{r.offline}</p>}
       {room.code ? (
         <p className="share">Use two devices: <a href={`${base}#/learn/${room.code}`} target="_blank" rel="noreferrer">join as a student</a> with code <b>{room.code}</b>, or <a href={`${base}#/teach/${room.code}/${room.teacherKey}`} target="_blank" rel="noreferrer">open the teacher screen</a> on its own.</p>
       ) : (
-        <p className="share">The class server is not answering, so this class runs inside your browser with prepared questions.</p>
+        <p className="share">The class server is not available right now, so this class runs inside your browser with prepared questions.</p>
       )}
     </>
   );
@@ -90,28 +94,30 @@ function Learn({ code }: { code: string }) {
   const [room, setRoom] = useState<Room | null>(() => savedRoom(code));
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [joining, setJoining] = useState(false);
   async function join(e: FormEvent) {
     e.preventDefault();
-    try { setRoom(await joinRoom(code, name)); } catch (x) { setError((x as Error).message); }
+    setJoining(true);
+    try { setRoom(await joinRoom(code, name)); } catch (x) { setError((x as Error).message); } finally { setJoining(false); }
   }
-  if (room) return <LearnRoom room={room} />;
+  if (room) return <LearnRoom room={room} leave={() => { sessionStorage.removeItem(`class-${code}`); setRoom(null); }} />;
   return (
     <form className="pane solo" onSubmit={join}>
       <h1>Join class {code}</h1>
       <label htmlFor="name">First name or nickname</label>
-      <div className="entry"><input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={24} autoComplete="off" /><button className="primary" disabled={!name.trim()}>Join</button></div>
+      <div className="entry"><input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={24} autoComplete="off" /><button className="primary" disabled={joining || !name.trim()}>Join</button></div>
       <p className={error ? "note error" : "note"} role={error ? "alert" : undefined}>{error ?? "Only the teacher screen shows your name. The class is deleted after a day."}</p>
     </form>
   );
 }
-function LearnRoom({ room }: { room: Room }) {
+function LearnRoom({ room, leave }: { room: Room; leave: () => void }) {
   const r = useRoom(room);
-  return <section className="pane solo">{r.mine && <StudentPane s={r.mine} send={r.send} waiting={r.waiting} busy={r.busy} error={r.error} />}{r.offline && <p className="note error" role="alert">{r.offline}</p>}</section>;
+  return <section className="pane solo">{r.mine && <StudentPane s={r.mine} send={r.send} waiting={r.waiting} busy={r.busy} error={r.studentError} />}{r.offline && <><p className="note error" role="alert">{r.offline}</p><button className="quiet" onClick={leave}>Join again</button></>}</section>;
 }
 function Teach({ code, keyed }: { code: string; keyed: string }) {
   const room = useMemo(() => teacherRoom(code, keyed), [code, keyed]);
   const r = useRoom(room);
-  return <section className="pane solo wide"><h1>Class {code}</h1><TeacherPane students={[...r.students.values()]} me={null} send={r.send} busy={r.busy} />{(r.error ?? r.offline) && <p className="note error" role="alert">{r.error ?? r.offline}</p>}</section>;
+  return <section className="pane solo wide"><h1>Class {code}</h1><TeacherPane students={[...r.students.values()]} me={null} send={r.send} busy={r.busy} error={r.teacherError ?? r.offline} /></section>;
 }
 
 function App() {

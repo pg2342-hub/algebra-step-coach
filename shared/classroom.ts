@@ -1,5 +1,6 @@
 // The whole class is a list of events. The server and the browser fold the same list, so both screens always agree.
-import { checkWork } from "./check";
+import { MathError } from "./algebra";
+import { checkWork, type Checked } from "./check";
 import { KINDS, type Diagnosis, type Kind } from "./diagnose";
 import { pickNext, type Finished, type Pick } from "./practice";
 import { problem } from "./problems";
@@ -36,6 +37,7 @@ export type Student = {
   track: ("right" | "wrong")[];
   done: Finished[];
   assigned: string | null;
+  /** When the current problem or line came in. A question older than this was about an earlier try. */
   lastAt: number;
 };
 
@@ -63,8 +65,16 @@ export function apply(all: Map<string, Student>, e: Event) {
   switch (e.type) {
     case "line": {
       if (s.solved || e.index > s.lines.length || e.index < 0) return;
-      s.lines = [...s.lines.slice(0, e.index), e.text];
-      const r = checkWork(problem(s.problem).eq, s.lines);
+      const lines = [...s.lines.slice(0, e.index), e.text];
+      let r: Checked;
+      try {
+        r = checkWork(problem(s.problem).eq, lines);
+      } catch (err) {
+        // A line that belongs to another problem must not take the whole class down.
+        if (err instanceof MathError) return;
+        throw err;
+      }
+      s.lines = lines;
       s.firstWrong = r.firstWrong;
       s.diagnosis = r.diagnosis;
       s.solved = r.solved;
@@ -87,7 +97,6 @@ export function apply(all: Map<string, Student>, e: Event) {
       return;
     case "ask":
       s.asked = true;
-      s.lastAt = e.at;
       return;
     case "assign":
       s.assigned = e.problem;

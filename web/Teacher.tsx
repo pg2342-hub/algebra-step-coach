@@ -10,12 +10,12 @@ const BY = { claude: "Claude", written: "Prepared question", teacher: "Teacher" 
 function headline(s: Student): string {
   const st = status(s);
   if (st === "solved") return "Solved";
-  if (s.diagnosis) return `Line ${s.firstWrong! + 1}: ${KINDS[s.diagnosis.kind].label.toLowerCase()}`;
+  if (s.diagnosis) return `Line ${s.firstWrong! + 1}: ${s.diagnosis.sure === "likely" ? "possibly " : ""}${KINDS[s.diagnosis.kind].label.toLowerCase()}`;
   if (s.asked) return "Asked for you";
   return s.lines.length ? `${s.lines.length} ${s.lines.length === 1 ? "line holds" : "lines hold"} so far` : "Just started";
 }
 
-export function TeacherPane({ students, me, send, busy }: { students: Student[]; me: string | null; send: (m: Move) => Promise<boolean>; busy: boolean }) {
+export function TeacherPane({ students, me, send, busy, error }: { students: Student[]; me: string | null; send: (m: Move) => Promise<boolean>; busy: boolean; error: string | null }) {
   const [open, setOpen] = useState<string | null>(null);
   const sorted = [...students].sort((a, b) => ORDER[status(a)] - ORDER[status(b)]);
   const picked = students.find((s) => s.id === open) ?? students.find((s) => s.id === me) ?? sorted[0];
@@ -45,6 +45,7 @@ export function TeacherPane({ students, me, send, busy }: { students: Student[];
         ))}
       </ul>
       {picked && <Detail key={picked.id} s={picked} send={send} busy={busy} />}
+      {error && <p className="note error" role="alert">{error}</p>}
     </div>
   );
 }

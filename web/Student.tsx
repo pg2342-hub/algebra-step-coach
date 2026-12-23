@@ -48,6 +48,7 @@ export function StudentPane({ s, send, waiting, busy, error: failed }: { s: Stud
       </ol>
 
       <div aria-live="polite">
+        <p className="hear">{s.solved ? "Solved." : wrong !== null ? `Line ${wrong + 1} needs another look.` : s.lines.length ? `Line ${s.lines.length} holds.` : ""}</p>
         {waiting && <p className="ask waiting">Reading your line</p>}
         {!waiting && question && !s.solved && (
           <div className="ask"><b>{WHO[question.source]}</b><p>{question.text}</p></div>
@@ -61,7 +62,7 @@ export function StudentPane({ s, send, waiting, busy, error: failed }: { s: Stud
             <>
               <p>Next: <span className="eq">{problem(next.problem).eq}</span></p>
               <p className="why">{next.reason}</p>
-              <button className="primary" disabled={busy} onClick={() => { typed.current = true; void send({ type: "next" }); }}>Start it</button>
+              <button className="primary" autoFocus={typed.current} disabled={busy} onClick={() => { typed.current = true; void send({ type: "next" }); }}>Start it</button>
             </>
           ) : <p>You have finished every problem.</p>}
         </div>
