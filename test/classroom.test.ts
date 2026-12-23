@@ -5,7 +5,7 @@ import { lineProblem } from "../shared/check";
 import { questionProblems } from "../shared/guard";
 import { PROBLEMS } from "../shared/problems";
 import { parseLine, solve } from "../shared/algebra";
-import { WRITTEN } from "../shared/questions";
+import { WRITTEN, WRITTEN_CLAIM, prepared } from "../shared/questions";
 
 let t = 0;
 const ev = (e: object) => ({ at: ++t, student: "a", ...e }) as Event;
@@ -80,6 +80,14 @@ test("a rounded answer is sent back for a fraction, not marked wrong", () => {
 
 test("every written question passes the guard", () => {
   for (const [kind, qs] of Object.entries(WRITTEN)) for (const question of qs) assert.deepEqual(questionProblems(question, "2x + 7 = 15", ["2x = 22"]), [], `${kind}: ${question}`);
+});
+
+test("a wrong conclusion gets its own questions, and can be quoted back", () => {
+  const p = "2(x + 3) = 2x + 6", l = ["2x + 6 = 2x + 6", "no solution"];
+  assert.equal(prepared(l[1], null, 0), WRITTEN_CLAIM[0]);
+  for (const x of [...WRITTEN_CLAIM, 'You wrote "no solution". What do the two sides of the line above look like?']) assert.deepEqual(questionProblems(x, p, l), [], x);
+  assert.notDeepEqual(questionProblems("Would any number work in the line above?", p, l), []);
+  assert.notDeepEqual(questionProblems("Could it be that there is no solution?", "x + 1 = x + 2", ["any number"]), []);
 });
 
 test("every practice problem parses and has a unique id", () => {

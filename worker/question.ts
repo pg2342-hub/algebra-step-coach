@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { BetaMessage, BetaMessageParam } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { KINDS, type Diagnosis } from "../shared/diagnose";
 import { questionProblems } from "../shared/guard";
-import { WRITTEN } from "../shared/questions";
+import { prepared } from "../shared/questions";
 
 export const MODEL = "claude-opus-5-6";
 const PRICE = { input: 4, output: 20, read: 0.2, write: 5 }; // USD per million tokens
@@ -14,10 +14,11 @@ What makes a good question here:
 - It is about the step between the line above and the wrong line, and nothing else.
 - It points at the specific term, sign or side where things went wrong, so the student knows where to look.
 - The student still has to do the thinking. Do not say what the line should be, what the answer is, or which operation to do.
+- It asks about one thing, and it can be answered by looking at the two lines. Nothing abstract.
 - It uses plain words a 12 year old knows, in a calm and matter-of-fact tone. No praise, no "oops", no greeting.
 
 Rules that code will check:
-- Exactly one question, ending in a question mark, 40 words at most.
+- Exactly one question, ending in a question mark, 30 words at most. Shorter is better.
 - Only use numbers that already appear in the student's work. Never compute a new one.
 - Only write an equation if it is copied from the student's work.
 
@@ -82,4 +83,4 @@ export async function askQuestion(client: Anthropic, w: Work): Promise<Asked> {
   return { text: written(w), source: "written", usd, rejected };
 }
 
-export const written = (w: Pick<Work, "diagnosis" | "asked">) => WRITTEN[w.diagnosis?.kind ?? "other"][Math.min(w.asked.length, 1)];
+export const written = (w: Work) => prepared(w.lines[w.wrong], w.diagnosis, w.asked.length);

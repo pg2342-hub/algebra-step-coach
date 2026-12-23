@@ -1,6 +1,6 @@
 // Where a class lives: on the class server when it answers, otherwise inside this page. Both give the screens the same events.
 import { fold, nextFor, questionDue, type Event } from "../shared/classroom";
-import { WRITTEN } from "../shared/questions";
+import { prepared } from "../shared/questions";
 import { sampleEvents } from "../shared/sample";
 
 export type Move =
@@ -74,7 +74,7 @@ export function local(): Room {
       const s = fold(now()).get(me)!;
       if (!questionDue(s)) return now();
       const asked = s.questions.filter((x) => x.index === s.firstWrong).length;
-      return add({ type: "question", index: s.firstWrong, text: WRITTEN[s.diagnosis!.kind][Math.min(asked, 1)], source: "written" });
+      return add({ type: "question", index: s.firstWrong, text: prepared(s.lines[s.firstWrong!], s.diagnosis, asked), source: "written" });
     },
   };
 }

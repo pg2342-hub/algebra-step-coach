@@ -1,5 +1,6 @@
 // Questions written ahead of time, one or two per mistake. Used when Claude is off, over budget, or fails the guard.
-import type { Kind } from "./diagnose";
+import { parseLine } from "./algebra";
+import type { Diagnosis, Kind } from "./diagnose";
 
 export const WRITTEN: Record<Kind, [string, string]> = {
   "distribute-sign": ["Look at the number in front of the parentheses, sign included. What does it do to each term inside?", "What sign do you get when a negative multiplies a negative, and where does that happen here?"],
@@ -14,3 +15,11 @@ export const WRITTEN: Record<Kind, [string, string]> = {
   arithmetic: ["The idea may be right. Can you redo the arithmetic in this line, one side at a time?", "Which number changed between the last line and this one, and how did you get it?"],
   other: ["What did you do to get from the line above to this one, in your own words?", "Did you do the same thing to both sides between these two lines?"],
 };
+
+/** For a wrong last step that is a claim, such as "no solution", instead of an equation. */
+export const WRITTEN_CLAIM: [string, string] = ["Try a few different numbers for the variable in the line above. How do the two sides compare each time?", "What do the two sides of the line above tell you about which numbers would work?"];
+
+export function prepared(line: string, diagnosis: Diagnosis | null, asked: number): string {
+  const pair = parseLine(line).kind === "equation" ? WRITTEN[diagnosis?.kind ?? "other"] : WRITTEN_CLAIM;
+  return pair[Math.min(asked, 1)];
+}

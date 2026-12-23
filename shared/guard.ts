@@ -65,7 +65,12 @@ export function questionProblems(question: string, problem: string, lines: strin
     const answer = showQ(target.value).replace("/", "\\s*/\\s*");
     const filler = "(?:\\s+(?:is|be|was|really|just|actually|now|=|worth|must|should|could|would|come|out|to|the|answer|value|solution|number)|\\s*=)*";
     if (new RegExp(`(?:\\b(?:answer|solution)|(?<![a-z\\d'])${v})${filler}\\s+${answer}(?!\\s*[\\d/.*(]|\\s*${v}\\b)`, "i").test(math)) out.push("states the answer");
-  } else if (/no (solution|answer|value|number)|infinite|(all|any|every) (numbers?|values?)|(always|never) (true|equal|be equal|=|match)|nothing works/i.test(text)) out.push("states the answer");
+  } else {
+    // Quoting the student's own wrong conclusion back to them gives nothing away.
+    const claim = lines.length ? parseLine(lines[lines.length - 1]) : start;
+    const rest = claim.kind !== "equation" && claim.kind !== target.kind ? text.toLowerCase().replaceAll(claim.text.toLowerCase(), "") : text;
+    if (/no (solution|answer|value|number)|infinite|(all|any|every) (numbers?|values?)|(always|never) (true|equal|be equal|=|match)|nothing works/i.test(rest)) out.push("states the answer");
+  }
 
   if (/\bshould (it |this |that |the \w+( \w+)? )?(be|say|have|become|equal)\b|\bthe (correct|right) (line|step|answer|sign) is\b|\byou (need to|should|have to|must)\b/i.test(text) ||
     /(^|[.!;:,]\s+)(please\s+)?(add|subtract|multiply|divide|move|change|replace|distribute|combine|flip)\b/i.test(text)) out.push("tells the student what to do");
