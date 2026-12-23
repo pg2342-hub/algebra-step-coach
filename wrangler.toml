@@ -9,7 +9,7 @@ DAILY_BUDGET_USD = "3"
 [[d1_databases]]
 binding = "DB"
 database_name = "algebra-step-coach"
-database_id = "00000000-0000-0000-0000-000000000000" # replaced with the real id at deploy
+database_id = "7567a9bc-57ff-45f0-93bb-79268fff5d55"
 
 [triggers]
 crons = ["17 * * * *"] # hourly: delete classes older than a day
