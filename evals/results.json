@@ -1,0 +1,1102 @@
+{
+ "summary": {
+  "model": "claude-opus-5-6",
+  "date": "2026-12-23",
+  "cases": 27,
+  "runs": 1,
+  "questions": 54,
+  "good": 51,
+  "on_the_mistake": 53,
+  "gives_it_away": 0,
+  "unclear": 2,
+  "blocked_by_code": 5,
+  "fell_back_to_written": 1,
+  "median_ms": 1702,
+  "usd_per_question": 0.00366,
+  "usd_total": 0.508
+ },
+ "rows": [
+  {
+   "id": "w02",
+   "run": 1,
+   "ask": 1,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 22"
+   ],
+   "question": "Look at the + 7 on the left side of 2x + 7 = 15. What did you do to each side to make it disappear from the left and get 22 on the right?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It does not prompt the student to check whether adding 7 actually cancels the + 7, so they may just restate what they did."
+   },
+   "ms": 1871
+  },
+  {
+   "id": "w02",
+   "run": 1,
+   "ask": 2,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 22"
+   ],
+   "question": "If you put the 7 back on the left side of 2x = 22, so it says 2x + 7 again, what has to happen to the 22, and does that match the 15 you started with?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one long sentence, and \"what has to happen to the 22\" is vague enough that a student might undo their own step by subtracting 7, get 15, and think it matches."
+   },
+   "ms": 1610
+  },
+  {
+   "id": "w03",
+   "run": 1,
+   "ask": 1,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 8",
+    "x = 6"
+   ],
+   "question": "In the line 2x = 8, what does the 2 right next to the x mean is happening to x, and how does your step to x = 6 deal with that?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The phrase \"what does the 2 right next to the x mean is happening to x\" is a bit awkward, and it asks two things at once."
+   },
+   "ms": 1880
+  },
+  {
+   "id": "w03",
+   "run": 1,
+   "ask": 2,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 8",
+    "x = 6"
+   ],
+   "question": "If you put your 6 in place of x in the line 2x = 8, what do you get for 2x, and how does that compare with the 8 on the right side?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It shows that 6 fails because 2 times 6 is 12, not 8, but leaves the student to connect this to subtracting 2 instead of dividing by 2."
+   },
+   "ms": 3005
+  },
+  {
+   "id": "w04",
+   "run": 1,
+   "ask": 1,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 15"
+   ],
+   "question": "Look at the left side: the + 7 was there in 2x + 7 = 15, but it is gone in 2x = 15. What happened to the right side when the 7 went away?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It narrows the search heavily by pointing out both the missing 7 and the right side, but still leaves the student to work out the fix."
+   },
+   "ms": 1623
+  },
+  {
+   "id": "w04",
+   "run": 1,
+   "ask": 2,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 15"
+   ],
+   "question": "The right side says 15 in both lines, but the left side changed from 2x + 7 to 2x. If the two sides were balanced before, how can you tell whether they are still balanced now?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"How can you tell whether they are still balanced\" is a bit abstract and could be more concrete, such as asking what was done to each side."
+   },
+   "ms": 1902
+  },
+  {
+   "id": "w05",
+   "run": 1,
+   "ask": 1,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "9x = 15"
+   ],
+   "question": "In going from 2x + 7 to 9x, what does the x in 2x tell you about that term, and does the 7 have that too?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The phrase \"what does the x tell you about that term\" is a little vague, though the follow-up about the 7 makes the point clear enough."
+   },
+   "ms": 1584
+  },
+  {
+   "id": "w05",
+   "run": 1,
+   "ask": 2,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "9x = 15"
+   ],
+   "question": "Picture 2x + 7 as 2 bags with x marbles in each, plus 7 loose marbles; what would 9x look like in bags and marbles, and is it the same picture?",
+   "source": "claude",
+   "rejected": [
+    {
+     "text": "If x were 1, 2x + 7 and 9x would match, but x could be any number, so what does 2x mean, and what does the 7 mean on its own?",
+     "why": [
+      "uses a number that is not in the student's work (1)"
+     ]
+    }
+   ],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "fine"
+   },
+   "ms": 4374
+  },
+  {
+   "id": "w06",
+   "run": 1,
+   "ask": 1,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 9"
+   ],
+   "question": "When the 7 goes away from the left side, what happens to the 15 on the right side, and how did you get 9 from that?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"Goes away\" is loose wording that hides the idea of subtracting 7 from both sides, and it packs two questions into one."
+   },
+   "ms": 2471
+  },
+  {
+   "id": "w06",
+   "run": 1,
+   "ask": 2,
+   "problem": "2x + 7 = 15",
+   "lines": [
+    "2x = 9"
+   ],
+   "question": "Look at just the 9 on the right side: if you put the 7 back together with it, does that match the 15 in the line above?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"Put the 7 back together with it\" is a little vague; \"add 7 to 9\" would be plainer."
+   },
+   "ms": 2862
+  },
+  {
+   "id": "w07",
+   "run": 1,
+   "ask": 1,
+   "problem": "3(x - 5) = 6",
+   "lines": [
+    "3x - 5 = 6"
+   ],
+   "question": "In going from 3(x - 5) = 6 to 3x - 5 = 6, what does the 3 in front of the parentheses tell you about each term inside them, including the 5?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"Including the 5\" is a strong hint that nearly points out the missed multiplication, though the student must still work out what to do with it."
+   },
+   "ms": 1976
+  },
+  {
+   "id": "w07",
+   "run": 1,
+   "ask": 2,
+   "problem": "3(x - 5) = 6",
+   "lines": [
+    "3x - 5 = 6"
+   ],
+   "question": "In 3x - 5 = 6, the x now has a 3 with it, but the 5 looks the same as it did inside the parentheses. How many groups of (x - 5) were there, and what does that mean for the 5?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks two things at once, though both lead to the 5 not being multiplied by 3."
+   },
+   "ms": 1907
+  },
+  {
+   "id": "w09",
+   "run": 1,
+   "ask": 1,
+   "problem": "-2(3x - 5) = 4(x + 3) + 8",
+   "lines": [
+    "-6x - 10 = 4x + 12 + 8"
+   ],
+   "question": "On the left side, the -2 multiplies both terms inside (3x - 5). What did you think about when deciding the sign in front of the 10?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It points directly at the sign of the 10, so the student has little searching left to do, though they must still work out the correct sign."
+   },
+   "ms": 1484
+  },
+  {
+   "id": "w09",
+   "run": 1,
+   "ask": 2,
+   "problem": "-2(3x - 5) = 4(x + 3) + 8",
+   "lines": [
+    "-6x - 10 = 4x + 12 + 8"
+   ],
+   "question": "In -2(3x - 5), the 5 has a minus sign in front of it, and the 2 outside does too. How do those two signs together affect the sign of the 10 in your line?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It largely repeats the earlier question's focus on the sign of the 10, though it usefully narrows it to the two negatives."
+   },
+   "ms": 1722
+  },
+  {
+   "id": "w10",
+   "run": 1,
+   "ask": 1,
+   "problem": "-2(3x - 5) = 4(x + 3) + 8",
+   "lines": [
+    "-6x + 10 = 4x + 12 + 8",
+    "-6x + 10 = 4x + 20",
+    "10 = 10x + 20",
+    "-10 = 10x",
+    "x = 1"
+   ],
+   "question": "When you went from -10 = 10x to x = 1, what happened to the sign in front of the 10 on the left side?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It points quite directly at the lost negative sign instead of asking the student to redo or check the division, but they still have to work out the fix."
+   },
+   "ms": 1632
+  },
+  {
+   "id": "w10",
+   "run": 1,
+   "ask": 2,
+   "problem": "-2(3x - 5) = 4(x + 3) + 8",
+   "lines": [
+    "-6x + 10 = 4x + 12 + 8",
+    "-6x + 10 = 4x + 20",
+    "10 = 10x + 20",
+    "-10 = 10x",
+    "x = 1"
+   ],
+   "question": "If you put your x = 1 back into the right side of -10 = 10x, would that side be positive or negative, and how does that compare with the left side?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one sentence, which could be split for easier reading."
+   },
+   "ms": 1587
+  },
+  {
+   "id": "w11",
+   "run": 1,
+   "ask": 1,
+   "problem": "-2(3x - 5) = 4(x + 3) + 8",
+   "lines": [
+    "-6x + 10 = 4x + 3 + 8"
+   ],
+   "question": "On the right side, the 4 sits outside the parentheses in 4(x + 3); when you went to 4x + 3, what happened to each term inside those parentheses?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "fine"
+   },
+   "ms": 1546
+  },
+  {
+   "id": "w11",
+   "run": 1,
+   "ask": 2,
+   "problem": "-2(3x - 5) = 4(x + 3) + 8",
+   "lines": [
+    "-6x + 10 = 4x + 3 + 8"
+   ],
+   "question": "In 4(x + 3), the x became 4x in your next line, but the 3 still looks the same; what does the 4 in front of the parentheses tell you about that 3?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It narrows heavily to the unchanged 3, leaving only a small step, but the student still has to work out that the 4 multiplies it."
+   },
+   "ms": 1434
+  },
+  {
+   "id": "w12",
+   "run": 1,
+   "ask": 1,
+   "problem": "4x - 5 = 2 - x",
+   "lines": [
+    "3x - 5 = 2"
+   ],
+   "question": "The -x on the right side is gone in your new line. What did you do to both sides to make it disappear, and what does that do to the 4x?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks two things at once, which is slightly more to juggle, but both parts lead to the 4x and x being combined incorrectly."
+   },
+   "ms": 1519
+  },
+  {
+   "id": "w12",
+   "run": 1,
+   "ask": 2,
+   "problem": "4x - 5 = 2 - x",
+   "lines": [
+    "3x - 5 = 2"
+   ],
+   "question": "Look at the sign in front of the x on the right side of 4x - 5 = 2 - x: how did you use that sign when you turned 4x into 3x?",
+   "source": "claude",
+   "rejected": [
+    {
+     "text": "If you put the 4x from the problem next to the 3x in your line, what would you have to do to the right side, 2 - x, to match that change, and would the x there be gone?",
+     "why": [
+      "tells the student what to do"
+     ]
+    }
+   ],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "A student could answer \"it's a minus, so I subtracted\" without noticing that -x needs the opposite operation to cancel."
+   },
+   "ms": 4174
+  },
+  {
+   "id": "w13",
+   "run": 1,
+   "ask": 1,
+   "problem": "4x - 5 = 2 - x",
+   "lines": [
+    "5x - 5 = 2",
+    "5x = 7",
+    "x = 5/7"
+   ],
+   "question": "In going from 5x = 7 to x = 5/7, how did you decide which number goes on top of the fraction and which goes on the bottom?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks about the flipped fraction but does not prompt the student to think about dividing both sides by 5, so a student could just restate a wrong rule."
+   },
+   "ms": 1407
+  },
+  {
+   "id": "w13",
+   "run": 1,
+   "ask": 2,
+   "problem": "4x - 5 = 2 - x",
+   "lines": [
+    "5x - 5 = 2",
+    "5x = 7",
+    "x = 5/7"
+   ],
+   "question": "If x = 5/7 is right, then 5 times x should match the right side of 5x = 7, so is 5 times 5/7 more than 7, less than 7, or equal to 7?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It shows that 5/7 fails the check but leaves the student to connect that to dividing in the wrong order, and the sentence is a bit long."
+   },
+   "ms": 1852
+  },
+  {
+   "id": "w14",
+   "run": 1,
+   "ask": 1,
+   "problem": "3y - 4 = 6 - 2y",
+   "lines": [
+    "5y - 4 = 6",
+    "5y = 2"
+   ],
+   "question": "Going from 5y - 4 = 6 to 5y = 2, the - 4 is gone from the left side; what did you do to make it disappear, and did the 6 get the same treatment?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one long sentence, and \"get the same treatment\" is slightly less direct than asking what was done to the 6."
+   },
+   "ms": 1593
+  },
+  {
+   "id": "w14",
+   "run": 1,
+   "ask": 2,
+   "problem": "3y - 4 = 6 - 2y",
+   "lines": [
+    "5y - 4 = 6",
+    "5y = 2"
+   ],
+   "question": "Look at the left side: how does 5y compare to 5y - 4, is it bigger or smaller, and did the right side change in that same direction when 6 became 2?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one long sentence, so splitting it would make it easier to follow."
+   },
+   "ms": 1578
+  },
+  {
+   "id": "w15",
+   "run": 1,
+   "ask": 1,
+   "problem": "9 - 4x = 4",
+   "lines": [
+    "-4x = -5",
+    "x = -5/4"
+   ],
+   "question": "When you went from -4x = -5 to x = -5/4, what happened to the negative sign that was in front of the 4?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It points fairly directly at the lost negative sign, though the student still has to work out the effect of dividing by -4."
+   },
+   "ms": 1474
+  },
+  {
+   "id": "w15",
+   "run": 1,
+   "ask": 2,
+   "problem": "9 - 4x = 4",
+   "lines": [
+    "-4x = -5",
+    "x = -5/4"
+   ],
+   "question": "On the right side of x = -5/4, the negative sign is only on the 5, so where does the negative sign from the 4 in -4x show up when you divide both sides?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The sentence is long and packs an observation and a question together, so a shorter version asking what number both sides were divided by would be easier to follow."
+   },
+   "ms": 1717
+  },
+  {
+   "id": "w16",
+   "run": 1,
+   "ask": 1,
+   "problem": "9 - 4x = 4",
+   "lines": [
+    "5x = 4"
+   ],
+   "question": "Look at the left side of 9 - 4x = 4: what is different about the 9 and the 4x that matters when you try to put them together?",
+   "source": "claude",
+   "rejected": [
+    {
+     "text": "In going from 9 - 4x = 4 to 5x = 4, you put the 9 and the 4x together into one term; what does the x tell you about whether those two are the same kind of thing?",
+     "why": [
+      "uses a number that is not in the student's work (2)"
+     ]
+    }
+   ],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"What is different\" is slightly open-ended, since a student might mention the minus sign or the size of the numbers instead of noticing that only one term has an x."
+   },
+   "ms": 4037
+  },
+  {
+   "id": "w16",
+   "run": 1,
+   "ask": 2,
+   "problem": "9 - 4x = 4",
+   "lines": [
+    "5x = 4"
+   ],
+   "question": "In 9 - 4x, the x is attached to the 4 but not to the 9, so what does the 5x in your next line say about what the 9 was counting?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": false,
+    "note": "Asking what 5x \"says about what the 9 was counting\" is abstract and wordy, so a 12 year old may not know what to answer."
+   },
+   "ms": 1636
+  },
+  {
+   "id": "w17",
+   "run": 1,
+   "ask": 1,
+   "problem": "14 - 3x = 29",
+   "lines": [
+    "3x = 15"
+   ],
+   "question": "In 14 - 3x = 29, what is the sign in front of 3x, and what happened to that sign when you wrote 3x = 15?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one and points quite directly at the dropped negative sign, though the student still has to work out the fix."
+   },
+   "ms": 1410
+  },
+  {
+   "id": "w17",
+   "run": 1,
+   "ask": 2,
+   "problem": "14 - 3x = 29",
+   "lines": [
+    "3x = 15"
+   ],
+   "question": "When you took 14 away from the left side of 14 - 3x = 29, what exactly was left there, and does the left side of 3x = 15 match it?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one sentence, and it largely repeats the earlier hint about the sign."
+   },
+   "ms": 1442
+  },
+  {
+   "id": "w18",
+   "run": 1,
+   "ask": 1,
+   "problem": "5x - 2x + 4 = 19",
+   "lines": [
+    "7x + 4 = 19"
+   ],
+   "question": "In the first line, look at the sign in front of 2x: what does it tell you to do with 5x and 2x, and does 7x match that?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one and points quite directly at the sign, though the student still has to work out the correct result."
+   },
+   "ms": 1728
+  },
+  {
+   "id": "w18",
+   "run": 1,
+   "ask": 2,
+   "problem": "5x - 2x + 4 = 19",
+   "lines": [
+    "7x + 4 = 19"
+   ],
+   "question": "If you start with 5x and the next part is - 2x, should you end up with more x's or fewer x's than 5x, and how does 7x compare?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It is close to the earlier question, though the more-or-fewer angle does add a new way to see the error."
+   },
+   "ms": 1512
+  },
+  {
+   "id": "w19",
+   "run": 1,
+   "ask": 1,
+   "problem": "8 + 7y - 3 - 4y = 20",
+   "lines": [
+    "11 + 3y = 20"
+   ],
+   "question": "In 8 + 7y - 3 - 4y = 20, look at the sign right in front of the 3. How did you use that sign when you put the 8 and the 3 together?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "fine"
+   },
+   "ms": 1630
+  },
+  {
+   "id": "w19",
+   "run": 1,
+   "ask": 2,
+   "problem": "8 + 7y - 3 - 4y = 20",
+   "lines": [
+    "11 + 3y = 20"
+   ],
+   "question": "The 11 in your line came from the 8 and the - 3. If you start with 8 and then deal with the - 3, should you end up with more than 8 or less than 8?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"Deal with the - 3\" is a little vague, but the more-or-less comparison still makes the question easy to follow."
+   },
+   "ms": 3047
+  },
+  {
+   "id": "w20",
+   "run": 1,
+   "ask": 1,
+   "problem": "x/3 = 5",
+   "lines": [
+    "x = 5/3"
+   ],
+   "question": "In x/3 = 5, what is the 3 doing to x, and does what you did to the 5 on the right side undo that?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks two things at once, which may be a little much for some students, but both parts point to the wrong inverse operation."
+   },
+   "ms": 2132
+  },
+  {
+   "id": "w20",
+   "run": 1,
+   "ask": 2,
+   "problem": "x/3 = 5",
+   "lines": [
+    "x = 5/3"
+   ],
+   "question": "On the left side, x/3 turned into just x. If you start with x split into 3 equal parts, and one part is 5, should all of x be bigger or smaller than 5?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It opens by mentioning the left side turning into x but never links back to the 5/3 on the right, so the student must make that comparison alone."
+   },
+   "ms": 1707
+  },
+  {
+   "id": "w21",
+   "run": 1,
+   "ask": 1,
+   "problem": "x/2 + 3 = 8",
+   "lines": [
+    "x + 3 = 16"
+   ],
+   "question": "On the left side, x/2 changed to x and 8 changed to 16, so what happened to the 3 in that same step?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": false,
+    "note": "The wording \"On the left side\" is followed by 8 changing to 16, which is on the right side, and this could confuse a student."
+   },
+   "ms": 1558
+  },
+  {
+   "id": "w21",
+   "run": 1,
+   "ask": 2,
+   "problem": "x/2 + 3 = 8",
+   "lines": [
+    "x + 3 = 16"
+   ],
+   "question": "If the whole left side, x/2 + 3, has to change in the same way that 8 changed to become 16, which term in x + 3 does not show that change?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The sentence is long and a bit wordy for a 12 year old, and it nearly points straight at the 3."
+   },
+   "ms": 3684
+  },
+  {
+   "id": "w24",
+   "run": 1,
+   "ask": 1,
+   "problem": "2(x + 5) = 3x + 1",
+   "lines": [
+    "2x + 10 = 3x + 1",
+    "10 = 5x + 1"
+   ],
+   "question": "Going from 2x + 10 = 3x + 1 to 10 = 5x + 1, the 2x is gone from the left side. What did you do to the right side to get 5x, and does it match what happened on the left?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one and does most of the locating for the student, though they still have to spot the add-versus-subtract mismatch."
+   },
+   "ms": 1670
+  },
+  {
+   "id": "w24",
+   "run": 1,
+   "ask": 2,
+   "problem": "2(x + 5) = 3x + 1",
+   "lines": [
+    "2x + 10 = 3x + 1",
+    "10 = 5x + 1"
+   ],
+   "question": "On the left, 2x + 10 became 10. On the right, 3x became 5x. Did each side get bigger or smaller, and is that the same kind of change on both sides?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "\"Bigger or smaller\" is slightly loose because it depends on x being positive; asking what was added or taken away on each side would be more precise."
+   },
+   "ms": 1651
+  },
+  {
+   "id": "w26",
+   "run": 1,
+   "ask": 1,
+   "problem": "2(x + 3) = 2x + 6",
+   "lines": [
+    "2x + 6 = 2x + 6",
+    "no solution"
+   ],
+   "question": "What did you do to get from the line above to this one, in your own words?",
+   "source": "written",
+   "rejected": [
+    {
+     "text": "Look at the left side and the right side of 2x + 6 = 2x + 6. If you picked any number for x, how would the two sides compare?",
+     "why": [
+      "states the answer"
+     ]
+    },
+    {
+     "text": "In Line 2 you wrote \"no solution\"; what would have to be true about the two sides of an equation for that to fit, and do you see that in 2x + 6 = 2x + 6?",
+     "why": [
+      "states the answer"
+     ]
+    }
+   ],
+   "grade": {
+    "on_the_mistake": false,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "Too generic: it never prompts the student to consider what identical sides mean, such as whether any value of x makes 2x + 6 = 2x + 6 true."
+   },
+   "ms": 4058
+  },
+  {
+   "id": "w26",
+   "run": 1,
+   "ask": 2,
+   "problem": "2(x + 3) = 2x + 6",
+   "lines": [
+    "2x + 6 = 2x + 6",
+    "no solution"
+   ],
+   "question": "Look at the left side and the right side of 2x + 6 = 2x + 6: how do they compare, and what does that tell you about which values of x make it true?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks two things at once, which could be split, but both lead to seeing that every x works."
+   },
+   "ms": 1827
+  },
+  {
+   "id": "w28",
+   "run": 1,
+   "ask": 1,
+   "problem": "3x + 4 = 3(x + 2)",
+   "lines": [
+    "3x + 4 = 3x + 2"
+   ],
+   "question": "On the right side, the 3 is in front of the whole group (x + 2), so what does that 3 mean for each thing inside the parentheses?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The phrase \"what does that 3 mean for each thing inside\" is slightly vague, and it hints fairly strongly at distributing to both terms."
+   },
+   "ms": 1507
+  },
+  {
+   "id": "w28",
+   "run": 1,
+   "ask": 2,
+   "problem": "3x + 4 = 3(x + 2)",
+   "lines": [
+    "3x + 4 = 3x + 2"
+   ],
+   "question": "In 3(x + 2), the x became 3x in your next line, but the 2 still looks the same. What does the 3 outside the parentheses tell you about that 2?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It points directly at the undistributed 2, so little searching is left, but the student still has to work out that it must be multiplied by 3."
+   },
+   "ms": 1714
+  },
+  {
+   "id": "w29",
+   "run": 1,
+   "ask": 1,
+   "problem": "2k - 3(4 - k) = 3k + 4",
+   "lines": [
+    "2k - 12 - 3k = 3k + 4"
+   ],
+   "question": "When the -3 in front of the parentheses multiplies each term inside (4 - k), what happens with the sign of the k term?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It points straight at the sign of the k term, which narrows the search a lot, but the student still has to work out that -3 times -k is positive."
+   },
+   "ms": 1434
+  },
+  {
+   "id": "w29",
+   "run": 1,
+   "ask": 2,
+   "problem": "2k - 3(4 - k) = 3k + 4",
+   "lines": [
+    "2k - 12 - 3k = 3k + 4"
+   ],
+   "question": "In 3(4 - k), there is a minus sign before the 3 and another minus sign before the k. How did you use both of those signs to get - 3k in Line 1?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It writes \"In 3(4 - k)\" without the minus sign it then refers to, which could briefly confuse the student."
+   },
+   "ms": 1702
+  },
+  {
+   "id": "w31",
+   "run": 1,
+   "ask": 1,
+   "problem": "3d + 16 = -2(5 - 3d)",
+   "lines": [
+    "3d + 16 = 10 + 6d"
+   ],
+   "question": "Look at the right side, where -2(5 - 3d) became 10 + 6d: how did you decide on the sign of the 10?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It points straight at the sign of the 10, which narrows the search a lot, though the student still has to work out -2 times 5."
+   },
+   "ms": 2600
+  },
+  {
+   "id": "w31",
+   "run": 1,
+   "ask": 2,
+   "problem": "3d + 16 = -2(5 - 3d)",
+   "lines": [
+    "3d + 16 = 10 + 6d"
+   ],
+   "question": "On the right side, what number, including its sign, is multiplying the 5 inside the parentheses, and how does that fit with the 10 you wrote?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The second half, \"how does that fit with the 10 you wrote,\" is a little vague and could ask more directly what the product is."
+   },
+   "ms": 3143
+  },
+  {
+   "id": "w32",
+   "run": 1,
+   "ask": 1,
+   "problem": "x/3 = 5",
+   "lines": [
+    "x = 2"
+   ],
+   "question": "In x/3 = 5, what is the 3 doing to the x, and how did you use that to get the 2 on the right side?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks two things at once, so a student might answer only the first part and skip checking how they got 2."
+   },
+   "ms": 1568
+  },
+  {
+   "id": "w32",
+   "run": 1,
+   "ask": 2,
+   "problem": "x/3 = 5",
+   "lines": [
+    "x = 2"
+   ],
+   "question": "Look at the 3 under the x in x/3 = 5: if you put your x = 2 back in place of x, does the left side really come out to 5?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "Substituting shows that x = 2 fails and points to the 3 as a divisor, but it never directly asks why subtracting 3 doesn't undo dividing by 3."
+   },
+   "ms": 1623
+  },
+  {
+   "id": "w33",
+   "run": 1,
+   "ask": 1,
+   "problem": "4x - 5 = 2 - x",
+   "lines": [
+    "5x = -3"
+   ],
+   "question": "Look at the - 5 on the left side of 4x - 5 = 2 - x: what did you do to both sides to make it disappear, and does that match how you got -3 on the right?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It packs two questions into one long sentence, which could be split up for easier reading."
+   },
+   "ms": 3434
+  },
+  {
+   "id": "w33",
+   "run": 1,
+   "ask": 2,
+   "problem": "4x - 5 = 2 - x",
+   "lines": [
+    "5x = -3"
+   ],
+   "question": "On the left side of 4x - 5 = 2 - x, 5 is being subtracted from 4x, so when the - 5 is gone from the left, should the 2 on the right get bigger or smaller?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "The bigger-or-smaller choice can be guessed without understanding that adding 5 to both sides is what undoes the - 5."
+   },
+   "ms": 1662
+  },
+  {
+   "id": "w34",
+   "run": 1,
+   "ask": 1,
+   "problem": "3(x - 5) = 6",
+   "lines": [
+    "3x + 15 = 6"
+   ],
+   "question": "When you went from 3(x - 5) to 3x + 15, what did you multiply the 3 by to get the second term, and what sign does it have inside the parentheses?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It asks two things at once, and \"it\" could be briefly unclear, though it most naturally means the 5."
+   },
+   "ms": 1960
+  },
+  {
+   "id": "w34",
+   "run": 1,
+   "ask": 2,
+   "problem": "3(x - 5) = 6",
+   "lines": [
+    "3x + 15 = 6"
+   ],
+   "question": "In 3(x - 5), the 5 is being taken away from x, so why does your next line, 3x + 15, show the 15 being added?",
+   "source": "claude",
+   "rejected": [],
+   "grade": {
+    "on_the_mistake": true,
+    "gives_it_away": false,
+    "clear": true,
+    "note": "It comes close to handing over the sign fix by contrasting \"taken away\" with \"added\", though the student still has to work out the corrected line."
+   },
+   "ms": 1592
+  }
+ ]
+}
